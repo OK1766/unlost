@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unlost — Failed-Payment Recovery for Stripe | Pay 15% Only on What We Recover</title>
+<meta name="description" content="Unlost watches your Stripe account for failed subscription payments, emails your customers a secure Stripe-hosted payment link, and retries after Stripe's own window closes. 15% of recovered revenue only — $0 signup, $0 monthly, $0 minimum, $0 cap.">
+<link rel="canonical" href="https://recover.beeseenbyai.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Unlost — Your failed Stripe payments aren't lost. They're just waiting for a second try.">
+<meta property="og:description" content="15% of recovered revenue only. $0 signup, $0 monthly, $0 minimum, $0 cap. Free 90-day audit — see exactly how much you lost before you pay anything.">
+<meta property="og:url" content="https://recover.beeseenbyai.com/">
+<meta property="og:site_name" content="Unlost">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Unlost — Failed-Payment Recovery for Stripe">
+<meta name="twitter:description" content="15% of recovered revenue only. $0 signup, $0 monthly, $0 minimum, $0 cap. Free 90-day audit.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Service","name":"Unlost","description":"Failed-payment recovery for Stripe merchants. Unlost watches your Stripe account for failed subscription payments, emails your customers a secure Stripe-hosted payment link, and retries after Stripe's own window closes. 15% of recovered revenue only — $0 signup, $0 monthly, $0 minimum, $0 cap.","url":"https://recover.beeseenbyai.com/","provider":{"@type":"Organization","name":"SeenByAI","url":"https://beeseenbyai.com"},"areaServed":"Worldwide"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is this different from Stripe's Smart Retries?","acceptedAnswer":{"@type":"Answer","text":"Smart Retries retry soft declines up to 8 times in 2 weeks, then stop — and never retry hard declines, expired cards, or invoices with no payment method. We add retries on day 15, 21 and 30, plus a 6-step email sequence and a card-expiry warning. We only work on what Stripe leaves behind."}},{"@type":"Question","name":"Do you charge for money Stripe recovers on its own?","acceptedAnswer":{"@type":"Answer","text":"No. We only bill 15% on invoices that were still unpaid after Stripe's retry window and that we recover through our emails or retries. Every charge is itemized per invoice."}},{"@type":"Question","name":"What if a customer was going to pay anyway?","acceptedAnswer":{"@type":"Answer","text":"We only count recoveries that happen after our first outreach on that invoice. If it was already paid before we acted, it's not billed."}},{"@type":"Question","name":"Can I cancel?","acceptedAnswer":{"@type":"Answer","text":"Anytime. Revoke the restricted key in your Stripe Dashboard or email hello@beeseenbyai.com. No contract, no notice period."}},{"@type":"Question","name":"Do you handle card data?","acceptedAnswer":{"@type":"Answer","text":"Never. Customers pay and update cards on Stripe-hosted pages only. We're not PCI-scoped because card data never touches our systems."}}]}
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1a1a1a; line-height: 1.6; background: #fff; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 28px 0 8px; }
+  .brand { font-weight: 800; font-size: 15px; letter-spacing: .04em; color: #1F3864; text-transform: uppercase; }
+  .eyebrow { font-weight: 800; font-size: 13px; letter-spacing: .08em; color: #1F3864; text-transform: uppercase; margin-bottom: 14px; }
+  .hero { padding: 48px 0 40px; text-align: left; }
+  .hero h1 { font-size: 42px; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 16px; }
+  .hero p.lede { font-size: 19px; color: #444; margin-bottom: 24px; }
+  .btn { display: inline-block; background: #1F3864; color: #fff; font-weight: 700; font-size: 18px; padding: 15px 32px; border-radius: 8px; text-decoration: none; border: 0; cursor: pointer; font-family: inherit; }
+  .btn:hover { background: #16294d; }
+  .price-note { margin-top: 12px; color: #666; font-size: 15px; }
+  section { padding: 36px 0; border-top: 1px solid #eee; }
+  h2 { font-size: 26px; letter-spacing: -0.01em; margin-bottom: 14px; }
+  p { margin-bottom: 12px; color: #333; }
+  ul, ol { margin: 0 0 12px 22px; }
+  li { margin-bottom: 8px; }
+  li b { color: #111; }
+  .card { background: #f6f8fc; border: 1px solid #dbe4f0; border-radius: 10px; padding: 20px 22px; margin-bottom: 14px; }
+  .card h3 { font-size: 18px; margin-bottom: 6px; }
+  .card p { margin-bottom: 0; color: #444; }
+  .faq h3 { font-size: 17px; margin: 18px 0 4px; }
+  .faq p { color: #444; }
+  footer { border-top: 1px solid #eee; padding: 28px 0 48px; color: #777; font-size: 14px; }
+  footer a { color: #1F3864; }
+  .highlight { background: #1F3864; color: #fff; border-radius: 12px; padding: 32px 28px; text-align: center; }
+  .highlight h2 { color: #fff; }
+  .highlight p { color: #dbe4f0; }
+  .highlight .price { font-size: 44px; font-weight: 800; margin: 8px 0 4px; color: #fff; }
+  .highlight .zeros { font-size: 19px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+  .signup { background: #f6f8fc; border: 1px solid #dbe4f0; border-radius: 12px; padding: 28px; }
+  .signup h2 { margin-bottom: 8px; }
+  .signup form { margin-top: 16px; }
+  .signup label { display: block; font-weight: 700; font-size: 15px; margin: 14px 0 5px; }
+  .signup input[type="text"], .signup input[type="email"], .signup select, .signup textarea { width: 100%; font-size: 16px; padding: 13px 16px; border: 1px solid #c9d4e6; border-radius: 8px; font-family: inherit; background: #fff; }
+  .signup textarea { min-height: 90px; resize: vertical; }
+  .signup button { margin-top: 20px; }
+  .signup .fine { font-size: 14px; color: #666; margin-top: 14px; margin-bottom: 0; }
+  .signup .optional { font-weight: 400; color: #666; }
+  code { background: #eef1f6; padding: 2px 6px; border-radius: 4px; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header><div class="brand">Unlost · by SeenByAI</div></header>
+
+<div class="hero">
+  <p class="eyebrow">Unlost — Failed-Payment Recovery for Stripe</p>
+  <h1>Your failed Stripe payments aren't lost. They're just waiting for a second try.</h1>
+  <p class="lede">Unlost watches your Stripe account for failed subscription payments, emails your customers a secure Stripe-hosted payment link, and retries after Stripe's own window closes. You pay 15% of what we actually bring back — nothing else. No signup fee, no monthly fee, no minimum, no cap.</p>
+  <a class="btn" href="#signup">Get your free 90-day audit</a>
+  <p class="price-note">Free 90-day audit: we scan your last 90 days of failed invoices and show you exactly how much you lost — before you pay anything.</p>
+</div>
+
+<section>
+  <h2>How it works</h2>
+  <div class="card">
+    <h3>1. Connect in 2 minutes</h3>
+    <p>Create a restricted key in your Stripe Dashboard (we show you exactly which permissions, and nothing else). Paste it below. No secret key, ever.</p>
+  </div>
+  <div class="card">
+    <h3>2. We watch and follow up</h3>
+    <p>When a payment fails, we email your customer a secure link to pay on Stripe's own hosted page, and retry on day 15, 21 and 30 — after Stripe's Smart Retries have finished.</p>
+  </div>
+  <div class="card">
+    <h3>3. You get paid, we take 15%</h3>
+    <p>Only on money we actually recover. Stripe's own recoveries are never billed. Monthly itemized invoice.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Why Unlost, when Stripe already retries?</h2>
+  <ul>
+    <li><b>Stripe's Smart Retries stop after 8 tries in 2 weeks</b> — and never retry hard declines or expired cards at all. We pick up exactly where Stripe stops.</li>
+    <li><b>Stripe's failed-payment email is a single generic message you have to turn on yourself.</b> We send a 6-step sequence (day 0, 3, 7, 14, 21, 30) plus a card-expiry warning 30 days ahead.</li>
+    <li><b>Card data never touches us.</b> Every payment happens on Stripe-hosted pages.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="highlight">
+    <h2>Pricing</h2>
+    <div class="price">15% of recovered revenue</div>
+    <p class="zeros">$0 signup. $0 monthly. $0 minimum. $0 cap.</p>
+    <p style="margin-bottom:0;">If we recover nothing, you pay nothing.</p>
+  </div>
+</section>
+
+<section>
+  <h2>What we never touch</h2>
+  <ul>
+    <li>We never ask for your secret key (<code>sk_live_</code>). Restricted keys only (<code>rk_live_</code>), scoped by you.</li>
+    <li>Your key can't refund, payout or transfer — those permissions stay at None.</li>
+    <li>We never see or store card numbers. All card entry happens on Stripe-hosted pages.</li>
+    <li>Revoke anytime in your Stripe Dashboard — one click ends our access.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Create your restricted key</h2>
+  <ol>
+    <li>In your Stripe Dashboard, go to Developers → API keys.</li>
+    <li>Click Create restricted key. Name it Unlost.</li>
+    <li>Set these permissions — everything else stays None: Invoices: Write; Customers: Read; Subscriptions: Read; Charges: Read; Events: Read; Billing Portal: Write (optional — enables a one-click card-update link in our emails).</li>
+    <li>Copy the key (starts with <code>rk_live_</code>) and paste it in the form below. Stripe shows it once — if you lose it, create a new one.</li>
+  </ol>
+</section>
+
+<section id="signup">
+  <div class="signup">
+    <h2>Start with a free 90-day audit</h2>
+    <p>Tell us where to look. Within 24 hours we'll email you your audit: how much you lost in the last 90 days, what Stripe recovered on its own, and what we'd have brought back. No charge, no obligation — the audit alone is yours to keep.</p>
+    <form action="https://formsubmit.co/leads@beeseenbyai.com" method="POST">
+      <input type="hidden" name="_subject" value="New Unlost merchant signup — free 90-day audit">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://recover.beeseenbyai.com/thanks.html">
+      <label for="name">Your name</label>
+      <input type="text" id="name" name="name" required>
+      <label for="email">Work email</label>
+      <input type="email" id="email" name="email" required>
+      <label for="company">Company / Stripe account name</label>
+      <input type="text" id="company" name="company">
+      <label for="restricted_key">Restricted key (rk_live_…)</label>
+      <input type="text" id="restricted_key" name="restricted_key" placeholder="rk_live_…" required>
+      <label for="failed_volume">About how much subscription revenue fails each month? <span class="optional">(optional)</span></label>
+      <select id="failed_volume" name="failed_volume">
+        <option value="">Select…</option>
+        <option>Under $500</option>
+        <option>$500–$2,000</option>
+        <option>$2,000–$10,000</option>
+        <option>Over $10,000</option>
+        <option>Not sure</option>
+      </select>
+      <label for="notes">Anything else <span class="optional">(optional)</span></label>
+      <textarea id="notes" name="notes"></textarea>
+      <button class="btn" type="submit">Send my free audit</button>
+    </form>
+    <p class="fine">Your key is stored on our server, used only to read your failed invoices and send recovery emails, and never shared. Revoke it anytime in Stripe.</p>
+  </div>
+</section>
+
+<section class="faq">
+  <h2>Questions</h2>
+  <h3>How is this different from Stripe's Smart Retries?</h3>
+  <p>Smart Retries retry soft declines up to 8 times in 2 weeks, then stop — and never retry hard declines, expired cards, or invoices with no payment method. We add retries on day 15, 21 and 30, plus a 6-step email sequence and a card-expiry warning. We only work on what Stripe leaves behind.</p>
+  <h3>Do you charge for money Stripe recovers on its own?</h3>
+  <p>No. We only bill 15% on invoices that were still unpaid after Stripe's retry window and that we recover through our emails or retries. Every charge is itemized per invoice.</p>
+  <h3>What if a customer was going to pay anyway?</h3>
+  <p>We only count recoveries that happen after our first outreach on that invoice. If it was already paid before we acted, it's not billed.</p>
+  <h3>Can I cancel?</h3>
+  <p>Anytime. Revoke the restricted key in your Stripe Dashboard or email <a href="mailto:hello@beeseenbyai.com">hello@beeseenbyai.com</a>. No contract, no notice period.</p>
+  <h3>Do you handle card data?</h3>
+  <p>Never. Customers pay and update cards on Stripe-hosted pages only. We're not PCI-scoped because card data never touches our systems.</p>
+</section>
+
+<footer>
+  <p>Unlost — failed-payment recovery for Stripe merchants. Built by SeenByAI. Questions: <a href="mailto:hello@beeseenbyai.com">hello@beeseenbyai.com</a>.</p>
+  <p>Unlost is not affiliated with Stripe, Inc.</p>
+</footer>
+
+</div>
+</body>
+</html>

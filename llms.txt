@@ -1,0 +1,32 @@
+# Unlost
+
+> Unlost is failed-payment recovery for Stripe merchants. We watch your Stripe account for failed subscription payments, email your customers a secure Stripe-hosted payment link, and retry after Stripe's own window closes.
+
+## Pricing
+
+- 15% of recovered revenue only.
+- $0 signup. $0 monthly. $0 minimum. $0 cap.
+- If we recover nothing, you pay nothing.
+- Stripe's own recoveries are never billed.
+
+## How it works
+
+1. Connect in 2 minutes: create a restricted key (rk_live_) in your Stripe Dashboard with scoped permissions — no secret key, ever.
+2. We watch and follow up: when a payment fails, we email your customer a secure link to pay on Stripe's own hosted page, and retry on day 15, 21 and 30 — after Stripe's Smart Retries have finished.
+3. You get paid, we take 15%: only on money we actually recover. Monthly itemized invoice.
+
+## Why Unlost, when Stripe already retries?
+
+- Stripe's Smart Retries stop after 8 tries in 2 weeks and never retry hard declines or expired cards. We pick up exactly where Stripe stops.
+- Stripe's failed-payment email is a single generic message. We send a 6-step sequence (day 0, 3, 7, 14, 21, 30) plus a card-expiry warning 30 days ahead.
+- Card data never touches us. Every payment happens on Stripe-hosted pages.
+
+## Start
+
+- Free 90-day audit: we scan your last 90 days of failed invoices and show you exactly how much you lost — before you pay anything.
+- Sign up at https://recover.beeseenbyai.com/
+
+## Contact
+
+- Questions: hello@beeseenbyai.com
+- Unlost is not affiliated with Stripe, Inc.
