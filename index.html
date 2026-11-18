@@ -79,12 +79,12 @@
 <section>
   <h2>How it works</h2>
   <div class="card">
-    <h3>1. Connect in 2 minutes</h3>
-    <p>Create a restricted key in your Stripe Dashboard (we show you exactly which permissions, and nothing else). Paste it below. No secret key, ever.</p>
+    <h3>1. Free audit first</h3>
+    <p>Free audit first — Paste a read-only restricted key below. Within 24 hours we email you your audit: what you lost in the last 90 days, what Stripe recovered on its own, and what we'd have brought back. No charge, no obligation.</p>
   </div>
   <div class="card">
-    <h3>2. We watch and follow up</h3>
-    <p>When a payment fails, we email your customer a secure link to pay on Stripe's own hosted page, and retry on day 15, 21 and 30 — after Stripe's Smart Retries have finished.</p>
+    <h3>2. Activate recovery</h3>
+    <p>Activate recovery — If the numbers make sense, raise the same key to the recovery scopes (one toggle in Stripe) and we start watching: dunning emails plus retries on day 15, 21 and 30, after Stripe's Smart Retries finish.</p>
   </div>
   <div class="card">
     <h3>3. You get paid, we take 15%</h3>
@@ -125,7 +125,10 @@
   <ol>
     <li>In your Stripe Dashboard, go to Developers → API keys.</li>
     <li>Click Create restricted key. Name it Unlost.</li>
-    <li>Set these permissions — everything else stays None: Invoices: Write; Customers: Read; Subscriptions: Read; Charges: Read; Events: Read; Billing Portal: Write (optional — enables a one-click card-update link in our emails).</li>
+    <li>Set these permissions:
+      <p style="margin: 8px 0;"><b>For the free audit (start here — read-only is enough):</b> Invoices: Read; Customers: Read. Everything else: None.</p>
+      <p style="margin: 8px 0 0;"><b>To activate recovery later, raise the same key to:</b> Invoices: Write; Subscriptions: Read; Charges: Read; Events: Read; Billing Portal: Write (optional — enables a one-click card-update link in our emails). Everything else stays None.</p>
+    </li>
     <li>Copy the key (starts with <code>rk_live_</code>) and paste it in the form below. Stripe shows it once — if you lose it, create a new one.</li>
   </ol>
 </section>
@@ -147,6 +150,7 @@
       <input type="text" id="company" name="company">
       <label for="restricted_key">Restricted key (rk_live_…)</label>
       <input type="text" id="restricted_key" name="restricted_key" placeholder="rk_live_…" required>
+      <p class="fine" style="margin-top:6px;">Read-only is enough for the audit. We only need Write access if you later activate recovery. Never paste your secret key (sk_live_).</p>
       <label for="failed_volume">About how much subscription revenue fails each month? <span class="optional">(optional)</span></label>
       <select id="failed_volume" name="failed_volume">
         <option value="">Select…</option>
